@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+{% load static %}
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigma Travels - Luxury Car Ultra Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at top,#111,#000 60%)}
+.gold{color:#d4af37}
+.glow-card{transition:.35s}
+.glow-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 0 30px rgba(255,255,255,.12)}
+</style>
+</head>
+<body class="text-white overflow-x-hidden">
+<div id="loader" class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center gap-4">
+        <img
+            src="{% static 'logo.png' %}"
+            alt="SIGMA Tours & Travels Logo"
+            class="max-h-28 w-auto object-contain scale-125 origin-left"
+        >
+
+<div class="w-40 h-1 bg-white/10 rounded-full overflow-hidden">
+    <div id="bar" class="h-full bg-white w-0"></div>
+</div>
+<p class="text-zinc-400 text-sm">Preparing Luxury Experience...</p>
+</div>
+<header class="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur border-b border-white/10 h-16">
+    <div class="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
+        <img
+            src="{% static 'logo.png' %}"
+            alt="SIGMA Tours & Travels Logo"
+            class="max-h-28 w-auto object-contain scale-125 origin-left"
+        >
+
+        <nav class="hidden md:flex gap-6 text-sm uppercase">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#packages">Packages</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+<section id="home" class="relative min-h-screen pt-24 overflow-hidden">
+
+    <!-- Full Background 3D Canvas -->
+    <canvas id="hero3d" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+    <!-- Dark Overlay -->
+    <div class="absolute inset-0 bg-black/30 z-10"></div>
+
+    <!-- Content -->
+    <div class="relative z-20 max-w-7xl mx-auto px-6 min-h-screen flex items-center">
+        <div class="hero-copy max-w-2xl">
+            <p class="text-zinc-400 uppercase tracking-[0.4em] mb-3">Luxury Ride Experience</p>
+
+            <h2 class="text-5xl md:text-7xl font-black leading-tight">
+                Travel With <span class="gold">Comfort</span>
+            </h2>
+
+            <p class="mt-6 text-zinc-300 text-lg">
+                Premium chauffeur rides, airport pickup and unforgettable journeys with executive-class interiors.
+            </p>
+
+            <div class="mt-8 flex gap-4">
+                <a href="#packages" class="bg-white text-black px-6 py-3 rounded-2xl font-semibold">
+                    Explore Tours
+                </a>
+
+                <a href="#contact" class="border border-white/30 px-6 py-3 rounded-2xl">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="about" class="max-w-7xl mx-auto px-6 py-20">
+    <h3 class="text-4xl font-bold mb-6">About Sigma</h3>
+    <p class="text-zinc-300 max-w-3xl">Luxury travel solutions with comfort-first rides, tours and destination planning.</p>
+</section>
+<section id="services" class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-6">
+    <div class="p-6 rounded-3xl bg-white/5 glow-card">Airport Pickup</div>
+    <div class="p-6 rounded-3xl bg-white/5 glow-card">Corporate Travel</div>
+    <div class="p-6 rounded-3xl bg-white/5 glow-card">Holiday Tours</div>
+</section>
+<section id="packages" class="max-w-7xl mx-auto px-6 py-20">
+    <h3 class="text-4xl font-bold mb-8">Popular Packages</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl bg-white/5 glow-card">Munnar Escape</div>
+        <div class="p-6 rounded-3xl bg-white/5 glow-card">Goa Beach Tour</div>
+        <div class="p-6 rounded-3xl bg-white/5 glow-card">Dubai Luxury</div>
+    </div>
+</section>
+<section id="contact" class="max-w-7xl mx-auto px-6 py-20">
+    <h3 class="text-4xl font-bold mb-8">Contact Us</h3>
+    <form class="space-y-4 max-w-xl">
+        <input class="w-full p-4 rounded-2xl bg-white/5" placeholder="Your Name">
+        <input class="w-full p-4 rounded-2xl bg-white/5" placeholder="Phone">
+        <textarea class="w-full p-4 rounded-2xl bg-white/5" rows="5" placeholder="Message"></textarea>
+        <button class="bg-white text-black px-6 py-3 rounded-2xl">Send Enquiry</button>
+    </form>
+</section>
+<footer class="border-t border-white/10 py-6 text-center text-zinc-500">© 2026 Sigma Travels</footer>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+const canvas = document.getElementById('hero3d');
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+camera.position.set(0, 1.2, 6);
+
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+scene.add(new THREE.AmbientLight(0xffffff, 2));
+
+const light = new THREE.PointLight(0xffffff, 4);
+light.position.set(5, 5, 5);
+scene.add(light);
+
+let carModel = null;
+let mixer = null;
+
+const loader = new GLTFLoader();
+
+loader.load("{% static 'models/urbania_force.glb' %}", (gltf) => {
+
+    carModel = gltf.scene;
+    carModel.scale.set(4.5, 4.5, 4.5);
+carModel.position.set(3.5, -2.2, -1);
+camera.position.set(0, 1.0, 4.2);
+    carModel.rotation.y = -0.5;
+
+    scene.add(carModel);
+
+    // PLAY GLB ANIMATION (Door Open)
+    if (gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(carModel);
+
+        const action = mixer.clipAction(gltf.animations[0]);
+        action.setLoop(THREE.LoopRepeat); // repeat forever
+        action.clampWhenFinished = false;
+        action.play();
+    }
+
+});
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.enablePan = false;
+controls.enableZoom = false;
+controls.autoRotate = false; // stop orbit rotate
+
+function resize() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+const clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    const delta = clock.getDelta();
+
+    // Play door animation
+    if (mixer) mixer.update(delta);
+
+    // Slow car rotation
+    if (carModel) {
+        carModel.rotation.y += 0.003;
+    }
+
+    controls.update();
+    renderer.render(scene, camera);
+}
+
+animate();
+</script>
+<script>
+gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy',{x:-60,opacity:0,duration:1.4});gsap.from('.hero-copy h2',{y:60,opacity:0,duration:1.2});gsap.from('.hero-copy p,.hero-copy a',{y:30,opacity:0,stagger:.15,duration:1,delay:.3});let progress=0;const bar=document.getElementById('bar');const loader=document.getElementById('loader');const timer=setInterval(()=>{progress+=4;bar.style.width=progress+'%';if(progress>=100){clearInterval(timer);gsap.to(loader,{opacity:0,duration:.8,onComplete:()=>loader.remove()});}},60);
+</script>
+</body>
+</html>

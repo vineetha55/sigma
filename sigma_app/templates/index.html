@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sigma Travels Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>html{scroll-behavior:smooth}.glow-card{transition:.35s}.glow-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 0 30px rgba(255,255,255,.12)}</style>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { GLTFLoader } from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+window.addEventListener('DOMContentLoaded', () => {
+
+const canvas = document.getElementById('hero3d');
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  55,
+  canvas.clientWidth / canvas.clientHeight,
+  0.1,
+  1000
+);
+
+camera.position.set(0, 0, 5);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+scene.add(new THREE.AmbientLight(0xffffff, 2.5));
+
+const light = new THREE.PointLight(0xffffff, 4);
+light.position.set(5, 5, 5);
+scene.add(light);
+
+let globe = null;
+
+const loader = new GLTFLoader();
+
+loader.load(
+"{% static 'models/earth_globe_hologram_2mb_looping_animation.glb' %}",
+
+function(gltf){
+    globe = gltf.scene;
+
+    // BIG MODEL
+    globe.scale.set(2.8, 2.8, 2.8);
+
+    // Center across hero area
+    globe.position.set(0, 0, 0);
+
+    scene.add(globe);
+},
+
+undefined,
+
+function(error){
+    console.log(error);
+}
+);
+
+for(let i=0;i<80;i++){
+    const star = new THREE.Mesh(
+        new THREE.SphereGeometry(0.01,8,8),
+        new THREE.MeshBasicMaterial({color:0xffffff})
+    );
+
+    star.position.set(
+        (Math.random()-0.5)*10,
+        (Math.random()-0.5)*8,
+        (Math.random()-0.5)*8
+    );
+
+    scene.add(star);
+}
+
+function resize(){
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+let lastScroll = 0;
+
+window.addEventListener('scroll', () => {
+    lastScroll = Date.now();
+
+    if(globe){
+        globe.rotation.y += 0.2;
+    }
+});
+
+function animate(){
+    requestAnimationFrame(animate);
+
+    if(globe && Date.now() - lastScroll > 300){
+        globe.rotation.y += 0.003;
+    }
+
+    renderer.render(scene, camera);
+}
+
+animate();
+
+});
+</script>
+</head>
+<body class="bg-black text-white selection:bg-white selection:text-black overflow-x-hidden">
+<div id="particles" class="fixed inset-0 -z-10 opacity-30"></div>
+<header class="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur border-b border-white/10"><div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center"><h1 class="text-2xl font-bold tracking-[0.3em]">SIGMA</h1><nav class="hidden md:flex gap-6 text-sm uppercase"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></div></header>
+<section id="home" class="hero-section min-h-screen grid md:grid-cols-2 items-center pt-24 max-w-7xl mx-auto px-6 gap-8"><div><p class="text-zinc-400 uppercase tracking-[0.4em] mb-3">Explore The World</p><h2 class="text-5xl md:text-7xl font-black leading-tight">Travel Beyond <span class="text-zinc-400">Limits</span></h2><p class="mt-6 text-zinc-300 text-lg">Luxury tours, curated destinations, flights, stays and unforgettable journeys designed for modern travelers.</p><div class="mt-8 flex gap-4"><a href="#packages" class="bg-white text-black px-6 py-3 rounded-2xl font-semibold">Explore Tours</a><a href="#contact" class="border border-white/30 px-6 py-3 rounded-2xl">Book Now</a></div></div><div><canvas id="hero3d" class="w-full h-[560px]"></canvas></div></section>
+<section id="about" class="max-w-7xl mx-auto px-6 py-20"><h3 class="text-4xl font-bold mb-6">About Sigma</h3><p class="text-zinc-300 max-w-3xl">We create premium travel experiences with luxury transport, destination planning, holiday packages and 24/7 support for unforgettable journeys.</p><div class="grid md:grid-cols-3 gap-6 mt-10"><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4 class="text-3xl font-bold counter" data-count="500">0</h4><p>Happy Travelers</p></div><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4 class="text-3xl font-bold counter" data-count="120">0</h4><p>Tour Packages</p></div><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4 class="text-3xl font-bold counter" data-count="24">0</h4><p>Support Hours</p></div></div></section>
+<section id="services" class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-6"><div class="p-6 rounded-3xl bg-white/5 glow-card">Airport Pickup</div><div class="p-6 rounded-3xl bg-white/5 glow-card">Corporate Travel</div><div class="p-6 rounded-3xl bg-white/5 glow-card">Holiday Tours</div></section>
+<section id="packages" class="max-w-7xl mx-auto px-6 py-20"><h3 class="text-4xl font-bold mb-8">Popular Packages</h3><div class="grid md:grid-cols-3 gap-6"><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4>Munnar Escape</h4><p class="text-zinc-400">2 Nights / 3 Days</p></div><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4>Goa Beach Tour</h4><p class="text-zinc-400">3 Nights / 4 Days</p></div><div class="p-6 rounded-3xl bg-white/5 glow-card"><h4>Dubai Luxury</h4><p class="text-zinc-400">4 Nights / 5 Days</p></div></div></section>
+<section id="gallery" class="max-w-7xl mx-auto px-6 py-20"><h3 class="text-4xl font-bold mb-8">Gallery</h3><div class="grid md:grid-cols-3 gap-4"><div class="h-56 rounded-3xl bg-white/5 glow-card"></div><div class="h-72 rounded-3xl bg-white/5 glow-card"></div><div class="h-56 rounded-3xl bg-white/5 glow-card"></div></div></section>
+<section id="contact" class="max-w-7xl mx-auto px-6 py-20"><h3 class="text-4xl font-bold mb-8">Contact Us</h3><div class="grid md:grid-cols-2 gap-8"><form class="space-y-4"><input class="w-full p-4 rounded-2xl bg-white/5 glow-card" placeholder="Your Name"><input class="w-full p-4 rounded-2xl bg-white/5 glow-card" placeholder="Phone Number"><textarea class="w-full p-4 rounded-2xl bg-white/5 glow-card" rows="5" placeholder="Your Message"></textarea><button class="bg-white text-black px-6 py-3 rounded-2xl">Send Enquiry</button></form><div class="text-zinc-300"><p>Email: info@sigmatravels.com</p><p>Phone: +91 XXXXX XXXXX</p><p>Available 24/7 for bookings</p></div></div></section>
+<footer class="border-t border-white/10 py-6 text-center text-zinc-500">© 2026 Sigma Travels. All rights reserved.</footer>
+<script>
+gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-section h2',{y:60,opacity:0,duration:1.2});gsap.from('.hero-section p,.hero-section a',{y:30,opacity:0,stagger:.15,duration:1,delay:.3});gsap.utils.toArray('section').forEach(sec=>gsap.from(sec.children,{scrollTrigger:{trigger:sec,start:'top 80%'},y:40,opacity:0,stagger:.12,duration:1}));document.querySelectorAll('.counter').forEach(c=>{gsap.to(c,{innerText:c.dataset.count,duration:2,snap:{innerText:1},scrollTrigger:{trigger:c,start:'top 85%'}})});const particles=document.getElementById('particles');for(let i=0;i<40;i++){const d=document.createElement('div');d.style.cssText=`position:absolute;width:3px;height:3px;border-radius:50%;background:white;left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${Math.random()}`;particles.appendChild(d);gsap.to(d,{y:-200*Math.random(),x:100*Math.random()-50,duration:8+Math.random()*8,repeat:-1,yoyo:true,ease:'none'})}
+</script>
+</body></html>
