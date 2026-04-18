@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigma Travels – Journey Beyond Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & VARIABLES
+============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#f5f5f0;
+  --gray:#1a1a1a;
+  --mid:#888;
+  --accent:#ffffff;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:12px;height:12px;background:var(--white);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(255,255,255,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s ease-out,width 0.3s,height 0.3s}
+.cursor.hover{width:20px;height:20px}
+.cursor-ring.hover{width:60px;height:60px;border-color:rgba(255,255,255,0.8)}
+
+/* GRAIN OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:0.5}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--mid)}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;mix-blend-mode:difference}
+.nav-logo{font-family:var(--font-display);font-size:2rem;letter-spacing:4px;color:var(--white);text-decoration:none}
+.nav-logo span{color:var(--mid)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:var(--font-body);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--white);text-decoration:none;position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--white);transition:width 0.4s ease}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-hamburger span{width:28px;height:1px;background:var(--white);transition:all 0.3s}
+
+/* ============================================================
+   PAGE SYSTEM
+============================================================ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ============================================================
+   HERO SECTION
+============================================================ */
+#home{position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 60px}
+
+/* Road */
+.road{position:absolute;bottom:0;left:0;right:0;height:200px;overflow:hidden}
+.road-surface{position:absolute;bottom:0;width:100%;height:120px;background:linear-gradient(to top,#111 0%,transparent 100%)}
+.road-lines{position:absolute;bottom:30px;left:0;right:0;height:8px;display:flex;align-items:center;overflow:hidden}
+.road-line{width:80px;height:4px;background:var(--white);opacity:0.3;margin-right:40px;flex-shrink:0;animation:roadAnim 1.2s linear infinite}
+@keyframes roadAnim{0%{transform:translateX(0)}100%{transform:translateX(-120px)}}
+
+/* Van SVG */
+.van-container{position:absolute;bottom:90px;left:-420px;animation:vanDrive 3.5s cubic-bezier(0.25,0.46,0.45,0.94) forwards}
+@keyframes vanDrive{0%{left:-420px}60%{left:calc(40% - 200px)}75%{left:calc(40% - 190px)}100%{left:calc(40% - 200px)}}
+.van-svg{width:380px;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.8))}
+
+/* Headlights beam */
+.headlight-beam{position:absolute;bottom:100px;left:-100px;width:300px;height:80px;background:linear-gradient(to right,rgba(255,255,240,0.15) 0%,transparent 100%);transform:skewY(-5deg);opacity:0;animation:headlightAnim 3.5s forwards}
+@keyframes headlightAnim{0%,55%{opacity:0}70%{opacity:1}100%{opacity:1}}
+
+/* Dust particles */
+.dust{position:absolute;bottom:95px;left:calc(40% - 200px);display:flex;gap:8px;opacity:0;animation:dustAnim 2s 3.5s forwards}
+@keyframes dustAnim{0%{opacity:0;transform:translateX(0)}50%{opacity:1}100%{opacity:0;transform:translateX(-80px)}}
+.dust-particle{width:6px;height:6px;background:rgba(255,255,255,0.2);border-radius:50%;animation:dustFloat 1.5s ease-out infinite}
+.dust-particle:nth-child(2){animation-delay:0.2s;width:4px;height:4px}
+.dust-particle:nth-child(3){animation-delay:0.4s;width:8px;height:8px}
+@keyframes dustFloat{0%{transform:translateY(0) scale(1);opacity:0.4}100%{transform:translateY(-30px) scale(2);opacity:0}}
+
+/* Hero text */
+.hero-eyebrow{font-family:var(--font-body);font-size:0.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--mid);opacity:0;animation:fadeUp 1s 0.5s forwards}
+.hero-title{font-family:var(--font-display);font-size:clamp(5rem,12vw,11rem);line-height:0.9;margin-top:16px;opacity:0;animation:fadeUp 1s 0.8s forwards}
+.hero-title .line2{display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.4)}
+.hero-subtitle{font-family:var(--font-serif);font-size:clamp(1rem,2vw,1.4rem);font-style:italic;color:var(--mid);margin-top:24px;max-width:400px;opacity:0;animation:fadeUp 1s 1.1s forwards;font-weight:300}
+.hero-cta{display:flex;gap:20px;margin-top:48px;opacity:0;animation:fadeUp 1s 1.4s forwards}
+.btn-primary{background:var(--white);color:var(--black);padding:16px 40px;font-family:var(--font-body);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s}
+.btn-primary:hover{background:transparent;color:var(--white);outline:1px solid var(--white)}
+.btn-ghost{background:transparent;color:var(--white);padding:16px 40px;font-family:var(--font-body);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s}
+.btn-ghost:hover{border-color:var(--white)}
+
+/* Scroll indicator */
+.scroll-indicator{position:absolute;bottom:40px;right:60px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 2s forwards}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,rgba(255,255,255,0.6),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:0.6}50%{transform:scaleY(1.2);opacity:1}}
+.scroll-text{font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--mid);writing-mode:vertical-rl}
+
+/* Stats bar */
+.hero-stats{position:absolute;bottom:0;left:0;right:0;display:flex;border-top:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.6);backdrop-filter:blur(10px)}
+.stat-item{flex:1;padding:28px 40px;border-right:1px solid rgba(255,255,255,0.08)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:var(--font-display);font-size:2.2rem;letter-spacing:2px}
+.stat-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-top:4px}
+
+/* Background geometric */
+.hero-bg-line{position:absolute;top:0;right:60px;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.06),transparent)}
+.hero-bg-circle{position:absolute;top:50%;right:10%;width:400px;height:400px;border-radius:50%;border:1px solid rgba(255,255,255,0.04);transform:translateY(-50%)}
+.hero-bg-circle2{position:absolute;top:50%;right:12%;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);transform:translateY(-50%)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ============================================================
+   SECTION COMMONS
+============================================================ */
+.section-pad{padding:120px 60px}
+.section-tag{font-size:0.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--mid);margin-bottom:20px}
+.section-title{font-family:var(--font-display);font-size:clamp(3rem,6vw,6rem);line-height:1;margin-bottom:24px}
+.section-body{font-family:var(--font-serif);font-size:1.15rem;color:rgba(255,255,255,0.6);font-weight:300;max-width:560px;line-height:1.8}
+.divider{width:60px;height:1px;background:rgba(255,255,255,0.3);margin:40px 0}
+
+/* FEATURED DESTINATIONS (Home) */
+.destinations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.dest-card{position:relative;height:420px;overflow:hidden;cursor:pointer}
+.dest-card:first-child{grid-column:span 2;height:500px}
+.dest-img{width:100%;height:100%;background:var(--gray);position:relative;overflow:hidden;transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94)}
+.dest-card:hover .dest-img{transform:scale(1.06)}
+.dest-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 50%)}
+.dest-overlay{position:absolute;bottom:0;left:0;right:0;padding:40px;z-index:2}
+.dest-name{font-family:var(--font-display);font-size:2.2rem;letter-spacing:2px}
+.dest-sub{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:4px}
+.dest-price{position:absolute;top:24px;right:24px;font-family:var(--font-serif);font-size:1.1rem;font-style:italic;color:rgba(255,255,255,0.7);z-index:2}
+
+/* Fake destination backgrounds */
+.dest-bg-1{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
+.dest-bg-2{background:linear-gradient(135deg,#2d1b1b 0%,#3d2020 50%,#1a0a0a 100%)}
+.dest-bg-3{background:linear-gradient(135deg,#0d1a0d 0%,#1a2e1a 50%,#0a1a0a 100%)}
+.dest-bg-4{background:linear-gradient(135deg,#1a1510 0%,#2d2510 50%,#1a1000 100%)}
+
+/* Geometric overlays for destination cards */
+.dest-geo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.05;font-family:var(--font-display);font-size:10rem;letter-spacing:-10px;white-space:nowrap}
+
+/* WHY US (Home) */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);margin-top:80px}
+.why-item{background:var(--black);padding:60px 40px;border-bottom:none;transition:background 0.4s}
+.why-item:hover{background:var(--gray)}
+.why-icon{font-size:2rem;margin-bottom:24px;opacity:0.8}
+.why-title{font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px;margin-bottom:12px}
+.why-text{font-size:0.85rem;color:var(--mid);line-height:1.7}
+
+/* MARQUEE */
+.marquee-section{border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);padding:24px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marqueeScroll 20s linear infinite}
+.marquee-item{font-family:var(--font-display);font-size:1.4rem;letter-spacing:4px;color:rgba(255,255,255,0.15);padding:0 60px}
+.marquee-item.accent{color:rgba(255,255,255,0.7)}
+
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ============================================================
+   ABOUT PAGE
+============================================================ */
+#about .about-hero{position:relative;height:50vh;display:flex;align-items:flex-end;padding:0 60px 60px;border-bottom:1px solid rgba(255,255,255,0.06)}
+#about .about-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--black) 40%,transparent);z-index:0}
+.about-hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#111 0%,#1c1c1c 100%);overflow:hidden}
+.about-hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,255,255,0.5) 40px,rgba(255,255,255,0.5) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,0.5) 40px,rgba(255,255,255,0.5) 41px)}
+.about-hero-content{position:relative;z-index:1}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:80px 60px}
+.story-visual{position:relative;height:500px;background:var(--gray);overflow:hidden}
+.story-visual::after{content:'SIGMA';position:absolute;bottom:-20px;right:-20px;font-family:var(--font-display);font-size:8rem;color:rgba(255,255,255,0.03);line-height:1}
+.story-year{position:absolute;top:30px;left:30px;font-family:var(--font-display);font-size:5rem;color:rgba(255,255,255,0.08);line-height:1}
+.van-illustration{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0.6}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;padding:0 60px 80px}
+.team-card{background:var(--gray);padding:48px 32px;text-align:center;position:relative;overflow:hidden;transition:all 0.4s}
+.team-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.03),transparent);transition:opacity 0.4s}
+.team-card:hover{transform:translateY(-4px)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2rem;border:1px solid rgba(255,255,255,0.1)}
+.team-name{font-family:var(--font-display);font-size:1.4rem;letter-spacing:2px}
+.team-role{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-top:6px}
+
+/* ============================================================
+   SERVICES PAGE
+============================================================ */
+#services .services-intro{padding:80px 60px 40px}
+.services-list{padding:0 60px 80px}
+.service-item{display:grid;grid-template-columns:1fr 3fr 1fr;align-items:center;border-top:1px solid rgba(255,255,255,0.08);padding:48px 0;position:relative;cursor:pointer;transition:padding 0.4s}
+.service-item:hover{padding:48px 20px}
+.service-num{font-family:var(--font-display);font-size:3rem;color:rgba(255,255,255,0.1);letter-spacing:2px}
+.service-info{}
+.service-name{font-family:var(--font-display);font-size:2.5rem;letter-spacing:2px;margin-bottom:12px}
+.service-desc{font-size:0.85rem;color:var(--mid);line-height:1.7;max-width:500px}
+.service-tag{font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.25);text-align:right}
+.service-item::after{content:'→';position:absolute;right:0;font-size:1.5rem;opacity:0;transition:all 0.4s}
+.service-item:hover::after{opacity:1;right:0}
+.service-item:last-child{border-bottom:1px solid rgba(255,255,255,0.08)}
+
+/* ============================================================
+   PACKAGES PAGE
+============================================================ */
+#packages .packages-intro{padding:80px 60px 40px}
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 60px 80px}
+.pkg-card{background:var(--gray);position:relative;overflow:hidden;transition:transform 0.4s}
+.pkg-card:hover{transform:translateY(-8px)}
+.pkg-card.featured{background:var(--white);color:var(--black)}
+.pkg-header{padding:48px 40px 32px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.pkg-card.featured .pkg-header{border-bottom:1px solid rgba(0,0,0,0.1)}
+.pkg-badge{font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;background:rgba(255,255,255,0.08);padding:6px 16px;display:inline-block;margin-bottom:20px}
+.pkg-card.featured .pkg-badge{background:rgba(0,0,0,0.08);color:var(--black)}
+.pkg-name{font-family:var(--font-display);font-size:2.2rem;letter-spacing:2px}
+.pkg-card.featured .pkg-name{color:var(--black)}
+.pkg-price{font-family:var(--font-serif);font-size:3rem;margin-top:20px;font-weight:300}
+.pkg-price span{font-size:1rem;font-family:var(--font-body);opacity:0.5}
+.pkg-card.featured .pkg-price{color:var(--black)}
+.pkg-body{padding:32px 40px 48px}
+.pkg-features{list-style:none;display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.pkg-features li{font-size:0.85rem;color:rgba(255,255,255,0.6);padding-left:20px;position:relative}
+.pkg-card.featured .pkg-features li{color:rgba(0,0,0,0.7)}
+.pkg-features li::before{content:'–';position:absolute;left:0;color:var(--mid)}
+.pkg-card.featured .pkg-features li::before{color:rgba(0,0,0,0.4)}
+.pkg-btn{width:100%;padding:16px;background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2);font-family:var(--font-body);font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.pkg-btn:hover{background:var(--white);color:var(--black)}
+.pkg-card.featured .pkg-btn{background:var(--black);color:var(--white);border:none}
+.pkg-card.featured .pkg-btn:hover{background:var(--gray)}
+
+/* ============================================================
+   GALLERY PAGE
+============================================================ */
+#gallery .gallery-intro{padding:80px 60px 40px}
+.gallery-filter{padding:0 60px;display:flex;gap:24px;margin-bottom:40px}
+.filter-btn{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.12);padding:10px 24px;cursor:pointer;transition:all 0.3s}
+.filter-btn.active,.filter-btn:hover{color:var(--white);border-color:rgba(255,255,255,0.5)}
+.gallery-masonry{columns:3;gap:2px;padding:0 60px 80px}
+.gallery-item{break-inside:avoid;position:relative;overflow:hidden;margin-bottom:2px;cursor:pointer}
+.gallery-item img,.gallery-item .gallery-fake{width:100%;display:block;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)}
+.gallery-item:hover .gallery-fake{transform:scale(1.05)}
+.gallery-fake{background:var(--gray);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gallery-fake::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent)}
+.gallery-label{position:absolute;bottom:16px;left:16px;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;z-index:2;opacity:0;transition:opacity 0.3s}
+.gallery-item:hover .gallery-label{opacity:1}
+.gfake-icon{font-size:3rem;opacity:0.3;z-index:1;position:relative}
+
+/* ============================================================
+   CONTACT PAGE
+============================================================ */
+#contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.contact-left{padding:80px 60px;border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;justify-content:space-between}
+.contact-right{padding:80px 60px;background:var(--gray)}
+.contact-info-list{display:flex;flex-direction:column;gap:40px;margin-top:60px}
+.contact-info-item{}
+.contact-info-label{font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--mid);margin-bottom:8px}
+.contact-info-value{font-family:var(--font-serif);font-size:1.2rem;font-style:italic}
+.contact-social{display:flex;gap:24px;margin-top:auto;padding-top:60px}
+.social-link{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.3s}
+.social-link:hover{color:var(--white)}
+.form-title{font-family:var(--font-display);font-size:2.5rem;letter-spacing:2px;margin-bottom:48px}
+.form-group{margin-bottom:32px;position:relative}
+.form-label{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:12px}
+.form-input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.15);padding:12px 0;color:var(--white);font-family:var(--font-body);font-size:0.95rem;outline:none;transition:border-color 0.3s}
+.form-input:focus{border-bottom-color:var(--white)}
+.form-input::placeholder{color:rgba(255,255,255,0.2)}
+select.form-input option{background:var(--gray);color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.form-submit{width:100%;padding:20px;background:var(--white);color:var(--black);border:none;font-family:var(--font-body);font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;cursor:pointer;transition:all 0.4s;margin-top:16px}
+.form-submit:hover{background:var(--black);color:var(--white);outline:1px solid var(--white)}
+.form-note{font-size:0.7rem;color:var(--mid);margin-top:16px;text-align:center}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{border-top:1px solid rgba(255,255,255,0.06);padding:60px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px}
+.footer-brand{font-family:var(--font-display);font-size:2.5rem;letter-spacing:4px;margin-bottom:16px}
+.footer-tagline{font-family:var(--font-serif);font-style:italic;color:var(--mid);font-size:0.9rem;line-height:1.6}
+.footer-col-title{font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--mid);margin-bottom:24px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{font-size:0.85rem;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.3s}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:24px 60px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:0.7rem;color:var(--mid);letter-spacing:2px}
+
+/* ============================================================
+   ANIMATIONS & SCROLL REVEALS
+============================================================ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* Page transition */
+.page-transition{position:fixed;inset:0;background:var(--black);z-index:800;transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.77,0,0.175,1)}
+.page-transition.entering{transform:translateX(0)}
+.page-transition.leaving{transform:translateX(-100%)}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  #home{padding:0 24px}
+  .hero-stats{display:none}
+  .section-pad{padding:80px 24px}
+  .destinations-grid{grid-template-columns:1fr;gap:2px}
+  .dest-card:first-child{grid-column:span 1}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .about-story{grid-template-columns:1fr;padding:60px 24px}
+  .team-grid{grid-template-columns:1fr 1fr;padding:0 24px 60px}
+  .services-list{padding:0 24px 60px}
+  .service-item{grid-template-columns:1fr}
+  .packages-grid{grid-template-columns:1fr;padding:0 24px 60px}
+  .gallery-masonry{columns:2;padding:0 24px 60px}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-left{padding:60px 24px}
+  .contact-right{padding:60px 24px}
+  .footer{grid-template-columns:1fr 1fr;padding:40px 24px;gap:40px}
+  .footer-bottom{padding:20px 24px;flex-direction:column;gap:8px;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .gallery-filter{padding:0 24px;flex-wrap:wrap}
+  #about .about-hero{padding:0 24px 40px}
+  #services .services-intro,.packages-intro,.gallery-intro{padding:60px 24px 30px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PAGE TRANSITION -->
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home',this)">SIGMA<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#" class="active" data-page="home" onclick="showPage('home',this)">Home</a></li>
+    <li><a href="#" data-page="about" onclick="showPage('about',this)">About</a></li>
+    <li><a href="#" data-page="services" onclick="showPage('services',this)">Services</a></li>
+    <li><a href="#" data-page="packages" onclick="showPage('packages',this)">Packages</a></li>
+    <li><a href="#" data-page="gallery" onclick="showPage('gallery',this)">Gallery</a></li>
+    <li><a href="#" data-page="contact" onclick="showPage('contact',this)">Contact</a></li>
+  </ul>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section id="home-hero" style="position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 60px">
+
+    <!-- Background elements -->
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle2"></div>
+    <div class="hero-bg-line"></div>
+
+    <!-- Road -->
+    <div class="road">
+      <div class="road-surface"></div>
+      <div class="road-lines" id="roadLines"></div>
+    </div>
+
+    <!-- Headlight beam -->
+    <div class="headlight-beam" id="headlightBeam"></div>
+
+    <!-- Van -->
+    <div class="van-container" id="vanContainer">
+      <!-- Force Urbania style van SVG -->
+      <svg class="van-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <!-- Van body -->
+        <rect x="20" y="50" width="340" height="100" rx="8" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+        <!-- Cabin section -->
+        <rect x="260" y="30" width="90" height="70" rx="6" fill="#141414" stroke="#333" stroke-width="1.5"/>
+        <!-- Windshield -->
+        <rect x="268" y="38" width="72" height="48" rx="4" fill="#1c2a3a" stroke="#444" stroke-width="1"/>
+        <!-- Windshield glare -->
+        <line x1="280" y1="42" x2="290" y2="82" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+        <!-- Side windows -->
+        <rect x="180" y="62" width="60" height="38" rx="3" fill="#1c2a3a" stroke="#333" stroke-width="1"/>
+        <rect x="110" y="62" width="60" height="38" rx="3" fill="#1c2a3a" stroke="#333" stroke-width="1"/>
+        <!-- Window glares -->
+        <line x1="185" y1="66" x2="188" y2="96" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+        <line x1="115" y1="66" x2="118" y2="96" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+        <!-- Door lines -->
+        <line x1="100" y1="50" x2="100" y2="150" stroke="#2a2a2a" stroke-width="1.5"/>
+        <line x1="250" y1="50" x2="250" y2="150" stroke="#2a2a2a" stroke-width="1.5"/>
+        <!-- Front bumper -->
+        <rect x="346" y="110" width="24" height="30" rx="4" fill="#111" stroke="#2a2a2a" stroke-width="1"/>
+        <!-- Rear bumper -->
+        <rect x="20" y="115" width="20" height="24" rx="3" fill="#111" stroke="#2a2a2a" stroke-width="1"/>
+        <!-- Headlights -->
+        <ellipse cx="358" cy="85" rx="10" ry="8" fill="#fffde0" opacity="0.9"/>
+        <ellipse cx="358" cy="85" rx="6" ry="5" fill="#fff" opacity="1"/>
+        <!-- Tail lights -->
+        <rect x="21" y="80" width="10" height="20" rx="2" fill="#ff3333" opacity="0.7"/>
+        <rect x="21" y="80" width="4" height="20" rx="1" fill="#ff6666" opacity="0.5"/>
+        <!-- Wheels -->
+        <circle cx="310" cy="150" r="26" fill="#111" stroke="#333" stroke-width="2"/>
+        <circle cx="310" cy="150" r="18" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="1.5"/>
+        <circle cx="310" cy="150" r="6" fill="#1a1a1a" stroke="#444" stroke-width="1"/>
+        <!-- Wheel spokes -->
+        <line x1="310" y1="132" x2="310" y2="168" stroke="#333" stroke-width="1.5"/>
+        <line x1="292" y1="150" x2="328" y2="150" stroke="#333" stroke-width="1.5"/>
+        <line x1="298" y1="137" x2="322" y2="163" stroke="#333" stroke-width="1.2"/>
+        <line x1="322" y1="137" x2="298" y2="163" stroke="#333" stroke-width="1.2"/>
+
+        <circle cx="80" cy="150" r="26" fill="#111" stroke="#333" stroke-width="2"/>
+        <circle cx="80" cy="150" r="18" fill="#0a0a0a" stroke="#2a2a2a" stroke-width="1.5"/>
+        <circle cx="80" cy="150" r="6" fill="#1a1a1a" stroke="#444" stroke-width="1"/>
+        <line x1="80" y1="132" x2="80" y2="168" stroke="#333" stroke-width="1.5"/>
+        <line x1="62" y1="150" x2="98" y2="150" stroke="#333" stroke-width="1.5"/>
+        <line x1="68" y1="137" x2="92" y2="163" stroke="#333" stroke-width="1.2"/>
+        <line x1="92" y1="137" x2="68" y2="163" stroke="#333" stroke-width="1.2"/>
+
+        <!-- Wheel shadow -->
+        <ellipse cx="310" cy="175" rx="26" ry="6" fill="rgba(0,0,0,0.4)"/>
+        <ellipse cx="80" cy="175" rx="26" ry="6" fill="rgba(0,0,0,0.4)"/>
+        <!-- SIGMA branding on van -->
+        <text x="130" y="110" font-family="'Bebas Neue',sans-serif" font-size="22" fill="rgba(255,255,255,0.12)" letter-spacing="3">SIGMA TRAVELS</text>
+        <!-- Roof rack -->
+        <rect x="25" y="44" width="315" height="8" rx="2" fill="#151515" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="80" y1="44" x2="80" y2="52" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="150" y1="44" x2="150" y2="52" stroke="#2a2a2a" stroke-width="1"/>
+        <line x1="220" y1="44" x2="220" y2="52" stroke="#2a2a2a" stroke-width="1"/>
+        <!-- Side mirror -->
+        <rect x="348" y="68" width="16" height="10" rx="2" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+        <!-- Exhaust -->
+        <rect x="16" y="140" width="14" height="4" rx="1" fill="#111" stroke="#222" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Dust particles -->
+    <div class="dust" id="dustEffect">
+      <div class="dust-particle"></div>
+      <div class="dust-particle"></div>
+      <div class="dust-particle"></div>
+    </div>
+
+    <!-- Hero Text -->
+    <div style="position:relative;z-index:10;padding-top:60px">
+      <p class="hero-eyebrow">Est. 2010 · Premium Travel Experience</p>
+      <h1 class="hero-title">JOURNEY<br><span class="line2">BEYOND</span></h1>
+      <p class="hero-subtitle">Where every road tells a story — travel in comfort, arrive in style.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('packages',null)">Explore Packages</button>
+        <button class="btn-ghost" onclick="showPage('contact',null)">Book Now</button>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">Scroll</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">1200+</div><div class="stat-label">Tours Completed</div></div>
+      <div class="stat-item"><div class="stat-num">45+</div><div class="stat-label">Destinations</div></div>
+      <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Happy Travelers</div></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-inner">
+      <span class="marquee-item">SIGMA TRAVELS</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">PREMIUM TOURS</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">FORCE URBANIA FLEET</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">KERALA · GOA · OOTY · COORG</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">SIGMA TRAVELS</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">PREMIUM TOURS</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">FORCE URBANIA FLEET</span>
+      <span class="marquee-item accent">◆</span>
+      <span class="marquee-item">KERALA · GOA · OOTY · COORG</span>
+      <span class="marquee-item accent">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURED DESTINATIONS -->
+  <section class="section-pad" style="padding-top:80px">
+    <div class="reveal">
+      <p class="section-tag">Featured Destinations</p>
+      <h2 class="section-title">ICONIC<br>GETAWAYS</h2>
+    </div>
+    <div class="destinations-grid reveal reveal-delay-1">
+      <div class="dest-card">
+        <div class="dest-img dest-bg-1">
+          <div class="dest-geo">GOA</div>
+          <div class="dest-overlay">
+            <div class="dest-name">GOA</div>
+            <div class="dest-sub">Beach & Culture · 3–5 Days</div>
+          </div>
+        </div>
+        <div class="dest-price">from ₹12,999</div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img dest-bg-2">
+          <div class="dest-geo">OTY</div>
+          <div class="dest-overlay">
+            <div class="dest-name">OOTY</div>
+            <div class="dest-sub">Nilgiris · 2–3 Days</div>
+          </div>
+        </div>
+        <div class="dest-price">from ₹8,499</div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img dest-bg-3">
+          <div class="dest-geo">KOD</div>
+          <div class="dest-overlay">
+            <div class="dest-name">KODAIKANAL</div>
+            <div class="dest-sub">Hill Station · 3 Days</div>
+          </div>
+        </div>
+        <div class="dest-price">from ₹9,299</div>
+      </div>
+      <div class="dest-card">
+        <div class="dest-img dest-bg-4">
+          <div class="dest-geo">KGL</div>
+          <div class="dest-overlay">
+            <div class="dest-name">COORG</div>
+            <div class="dest-sub">Coffee Trails · 3–4 Days</div>
+          </div>
+        </div>
+        <div class="dest-price">from ₹10,499</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SIGMA -->
+  <section class="section-pad" style="padding-top:40px">
+    <div class="reveal">
+      <p class="section-tag">Why Choose Sigma</p>
+      <h2 class="section-title">TRAVEL<br>DIFFERENT</h2>
+    </div>
+    <div class="why-grid reveal reveal-delay-1">
+      <div class="why-item">
+        <div class="why-icon">🚐</div>
+        <div class="why-title">URBANIA FLEET</div>
+        <div class="why-text">Force Urbania vans — spacious, AC-equipped, designed for long-distance group travel in comfort.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🗺️</div>
+        <div class="why-title">EXPERT GUIDES</div>
+        <div class="why-text">Seasoned guides with deep local knowledge turn every destination into an unforgettable experience.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🏨</div>
+        <div class="why-title">CURATED STAYS</div>
+        <div class="why-text">Hand-picked accommodations from boutique resorts to heritage properties — always quality, always value.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">SAFE TRAVEL</div>
+        <div class="why-text">Comprehensive travel insurance, 24/7 support, and experienced drivers for peace of mind.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    <div>
+      <div class="footer-brand">SIGMA</div>
+      <div class="footer-tagline">Crafting journeys since 2010.<br>Every mile a memory.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('home',null)">Home</a></li>
+        <li><a href="#" onclick="showPage('about',null)">About</a></li>
+        <li><a href="#" onclick="showPage('services',null)">Services</a></li>
+        <li><a href="#" onclick="showPage('packages',null)">Packages</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('gallery',null)">Gallery</a></li>
+        <li><a href="#" onclick="showPage('contact',null)">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:info@sigmatravels.in">info@sigmatravels.in</a></li>
+        <li><a href="#">Kerala, India</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 SIGMA TRAVELS · ALL RIGHTS RESERVED</span>
+    <span class="footer-copy">DESIGNED FOR EXCELLENCE</span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div id="about" class="page">
+  <div class="about-hero">
+    <div class="about-hero-bg"><div class="about-hero-pattern"></div></div>
+    <div class="about-hero-content">
+      <p class="section-tag">Est. 2010</p>
+      <h1 class="section-title">OUR<br>STORY</h1>
+    </div>
+  </div>
+
+  <div class="about-story">
+    <div class="story-visual reveal">
+      <div class="story-year">2010</div>
+      <!-- Mini van illustration -->
+      <svg style="position:absolute;bottom:50px;left:50%;transform:translateX(-50%);width:260px;opacity:0.5" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="50" width="340" height="100" rx="8" fill="#2a2a2a" stroke="#444" stroke-width="1.5"/>
+        <rect x="260" y="30" width="90" height="70" rx="6" fill="#222" stroke="#444" stroke-width="1.5"/>
+        <rect x="268" y="38" width="72" height="48" rx="4" fill="#1c2a3a" stroke="#555" stroke-width="1"/>
+        <rect x="180" y="62" width="60" height="38" rx="3" fill="#1c2a3a" stroke="#444" stroke-width="1"/>
+        <rect x="110" y="62" width="60" height="38" rx="3" fill="#1c2a3a" stroke="#444" stroke-width="1"/>
+        <circle cx="310" cy="150" r="26" fill="#1a1a1a" stroke="#444" stroke-width="2"/>
+        <circle cx="80" cy="150" r="26" fill="#1a1a1a" stroke="#444" stroke-width="2"/>
+        <text x="80" y="110" font-family="'Bebas Neue',sans-serif" font-size="18" fill="rgba(255,255,255,0.15)" letter-spacing="3">SIGMA TRAVELS</text>
+      </svg>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to top,#0a0a0a,transparent)"></div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p class="section-tag">Who We Are</p>
+      <h2 class="section-title" style="font-size:clamp(2.5rem,4vw,4rem)">BUILT ON<br>ROADS,<br>DRIVEN BY<br>PASSION</h2>
+      <div class="divider"></div>
+      <p class="section-body">Sigma Travels was born in 2010 from a simple belief: travel should feel extraordinary, not ordinary. Starting with a single Force Urbania van and an unyielding passion for the road, we've grown into one of Kerala's most trusted travel brands.</p>
+      <p class="section-body" style="margin-top:20px">Today, our fleet of premium Urbania vans carries thousands of travelers each year across Kerala, Goa, Ooty, Coorg, and beyond — always with the same commitment to comfort, safety, and unforgettable experiences.</p>
+      <div style="display:flex;gap:60px;margin-top:48px">
+        <div><div class="stat-num" style="font-family:'Bebas Neue',sans-serif;font-size:3rem">15+</div><div class="stat-label" style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid)">Years</div></div>
+        <div><div class="stat-num" style="font-family:'Bebas Neue',sans-serif;font-size:3rem">12</div><div class="stat-label" style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid)">Urbania Vans</div></div>
+        <div><div class="stat-num" style="font-family:'Bebas Neue',sans-serif;font-size:3rem">45+</div><div class="stat-label" style="font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--mid)">Destinations</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div style="padding:0 60px 40px"><p class="section-tag reveal">Our Team</p><h2 class="section-title reveal">THE PEOPLE<br>BEHIND THE WHEEL</h2></div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">RS</div>
+      <div class="team-name">RAJAN SURESH</div>
+      <div class="team-role">Founder & Director</div>
+      <div class="divider" style="margin:20px auto;width:40px"></div>
+      <p style="font-size:0.8rem;color:var(--mid);line-height:1.7">15 years on the road. Built Sigma from one van to a full fleet.</p>
+    </div>
+    <div class="team-card reveal reveal-delay-1">
+      <div class="team-avatar">PM</div>
+      <div class="team-name">PRIYA MENON</div>
+      <div class="team-role">Operations Head</div>
+      <div class="divider" style="margin:20px auto;width:40px"></div>
+      <p style="font-size:0.8rem;color:var(--mid);line-height:1.7">Logistics expert ensuring every tour runs flawlessly.</p>
+    </div>
+    <div class="team-card reveal reveal-delay-2">
+      <div class="team-avatar">AK</div>
+      <div class="team-name">ARUN KRISHNA</div>
+      <div class="team-role">Lead Tour Guide</div>
+      <div class="divider" style="margin:20px auto;width:40px"></div>
+      <p style="font-size:0.8rem;color:var(--mid);line-height:1.7">Storyteller, local expert, and the soul of every journey.</p>
+    </div>
+  </div>
+
+  <footer class="reveal" style="margin-top:40px">
+    <div><div class="footer-brand">SIGMA</div><div class="footer-tagline">Crafting journeys since 2010.</div></div>
+    <div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="#" onclick="showPage('home',null)">Home</a></li><li><a href="#" onclick="showPage('packages',null)">Packages</a></li><li><a href="#" onclick="showPage('contact',null)">Contact</a></li></ul></div>
+    <div></div><div></div>
+  </footer>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 SIGMA TRAVELS</span><span class="footer-copy">DESIGNED FOR EXCELLENCE</span></div>
+</div>
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div id="services" class="page">
+  <div class="services-intro">
+    <p class="section-tag reveal">What We Offer</p>
+    <h1 class="section-title reveal">OUR<br>SERVICES</h1>
+    <p class="section-body reveal">Every service we offer is built around one goal — making your journey seamless, safe, and spectacular.</p>
+  </div>
+  <div class="services-list">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <div class="service-info">
+        <div class="service-name">GROUP TOURS</div>
+        <div class="service-desc">Fully curated group packages for friends, families, and corporate teams. Fixed itineraries, fixed prices, zero hassle. Our Urbania vans seat up to 17 passengers in comfort.</div>
+      </div>
+      <div class="service-tag">Most Popular</div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">02</div>
+      <div class="service-info">
+        <div class="service-name">PRIVATE CHARTERS</div>
+        <div class="service-desc">Exclusive van hire for private groups. You choose the destination, dates, and pace. Full flexibility with our premium Force Urbania fleet at your disposal.</div>
+      </div>
+      <div class="service-tag">Premium</div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">03</div>
+      <div class="service-info">
+        <div class="service-name">PILGRIMAGE TOURS</div>
+        <div class="service-desc">Carefully planned sacred journeys to Sabarimala, Guruvayur, Velankanni, and more — handled with the reverence and care these destinations deserve.</div>
+      </div>
+      <div class="service-tag">Spiritual</div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">04</div>
+      <div class="service-info">
+        <div class="service-name">CORPORATE EVENTS</div>
+        <div class="service-desc">Team outings, corporate retreats, and incentive trips managed end-to-end. Custom itineraries, branded experiences, and seamless logistics.</div>
+      </div>
+      <div class="service-tag">Business</div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">05</div>
+      <div class="service-info">
+        <div class="service-name">HONEYMOON PACKAGES</div>
+        <div class="service-desc">Romantic getaways with handpicked stays, private transport, and intimate experiences for couples. Kerala backwaters, Coorg coffee estates, Munnar mist — crafted for two.</div>
+      </div>
+      <div class="service-tag">Romantic</div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">06</div>
+      <div class="service-info">
+        <div class="service-name">AIRPORT TRANSFERS</div>
+        <div class="service-desc">Reliable, punctual, and comfortable transfers between airports, hotels, and destinations across South India. Available 24/7.</div>
+      </div>
+      <div class="service-tag">Transfer</div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 SIGMA TRAVELS</span><span class="footer-copy"><a href="#" onclick="showPage('contact',null)" style="color:var(--mid);text-decoration:none">GET IN TOUCH →</a></span></div>
+</div>
+
+<!-- ===================== PACKAGES PAGE ===================== -->
+<div id="packages" class="page">
+  <div class="packages-intro">
+    <p class="section-tag reveal">Travel Packages</p>
+    <h1 class="section-title reveal">PICK YOUR<br>JOURNEY</h1>
+    <p class="section-body reveal">From weekend escapes to epic multi-day adventures — there's a Sigma package for every kind of traveler.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg-card reveal">
+      <div class="pkg-header">
+        <div class="pkg-badge">WEEKEND ESCAPE</div>
+        <div class="pkg-name">EXPLORER</div>
+        <div class="pkg-price">₹6,999 <span>/ person</span></div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>2 Nights · 3 Days itinerary</li>
+          <li>AC Force Urbania transport</li>
+          <li>1 destination (Ooty or Coorg)</li>
+          <li>Hotel accommodation (twin share)</li>
+          <li>Experienced tour guide</li>
+          <li>Sightseeing as per itinerary</li>
+        </ul>
+        <button class="pkg-btn" onclick="showPage('contact',null)">Book This Package</button>
+      </div>
+    </div>
+    <div class="pkg-card featured reveal reveal-delay-1">
+      <div class="pkg-header">
+        <div class="pkg-badge">BEST VALUE ★</div>
+        <div class="pkg-name">VOYAGER</div>
+        <div class="pkg-price">₹12,999 <span>/ person</span></div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>4 Nights · 5 Days itinerary</li>
+          <li>AC Force Urbania (premium seat)</li>
+          <li>2 destinations (Goa + Gokarna)</li>
+          <li>3-star resort accommodation</li>
+          <li>All meals included</li>
+          <li>Expert bilingual guide</li>
+          <li>Entry tickets included</li>
+          <li>Travel insurance</li>
+        </ul>
+        <button class="pkg-btn" onclick="showPage('contact',null)">Book This Package</button>
+      </div>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2">
+      <div class="pkg-header">
+        <div class="pkg-badge">LUXURY</div>
+        <div class="pkg-name">SIGMA ELITE</div>
+        <div class="pkg-price">₹24,999 <span>/ person</span></div>
+      </div>
+      <div class="pkg-body">
+        <ul class="pkg-features">
+          <li>7 Nights · 8 Days grand tour</li>
+          <li>Dedicated private Urbania</li>
+          <li>3 destinations custom route</li>
+          <li>4-star resort + heritage stays</li>
+          <li>All meals + special dinners</li>
+          <li>Private guide + photographer</li>
+          <li>All entries + experiences</li>
+          <li>Premium travel insurance</li>
+          <li>24/7 concierge support</li>
+        </ul>
+        <button class="pkg-btn" onclick="showPage('contact',null)">Book This Package</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom package CTA -->
+  <div style="margin:0 60px 80px;padding:60px;background:var(--gray);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px" class="reveal">
+    <div>
+      <p class="section-tag">Custom</p>
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:2px;line-height:1">DESIGN YOUR OWN JOURNEY</h3>
+      <p style="color:var(--mid);font-size:0.85rem;margin-top:12px;max-width:500px">Have something specific in mind? We build custom tours around your timeline, group size, budget, and dream destinations.</p>
+    </div>
+    <button class="btn-primary" onclick="showPage('contact',null)">Get a Custom Quote</button>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 SIGMA TRAVELS</span><span class="footer-copy">ALL PRICES PER PERSON · GST EXTRA</span></div>
+</div>
+
+<!-- ===================== GALLERY PAGE ===================== -->
+<div id="gallery" class="page">
+  <div class="gallery-intro">
+    <p class="section-tag reveal">Visual Diary</p>
+    <h1 class="section-title reveal">MOMENTS<br>CAPTURED</h1>
+    <p class="section-body reveal">A glimpse into the journeys we've crafted. Real trips, real memories, real smiles.</p>
+  </div>
+  <div class="gallery-filter reveal">
+    <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+    <button class="filter-btn" onclick="filterGallery('destinations',this)">Destinations</button>
+    <button class="filter-btn" onclick="filterGallery('fleet',this)">Our Fleet</button>
+    <button class="filter-btn" onclick="filterGallery('moments',this)">Moments</button>
+  </div>
+  <div class="gallery-masonry" id="galleryGrid">
+    <!-- Gallery items with SVG placeholder art -->
+    <div class="gallery-item" data-cat="destinations">
+      <div class="gallery-fake" style="height:280px;background:linear-gradient(135deg,#1a1a2e,#0f3460)">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15" viewBox="0 0 300 280"><circle cx="150" cy="100" r="60" fill="none" stroke="white" stroke-width="1"/><line x1="150" y1="40" x2="150" y2="280" stroke="white" stroke-width="0.5"/><path d="M50,200 Q150,100 250,200" fill="none" stroke="white" stroke-width="1"/></svg>
+        <div class="gfake-icon">🌊</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent)"></div>
+      </div>
+      <div class="gallery-label">Goa Coastline</div>
+    </div>
+    <div class="gallery-item" data-cat="fleet">
+      <div class="gallery-fake" style="height:200px;background:linear-gradient(135deg,#111,#1a1a1a)">
+        <svg viewBox="0 0 300 120" style="width:85%;opacity:0.5" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="20" width="260" height="75" rx="6" fill="#2a2a2a" stroke="#555"/>
+          <rect x="200" y="8" width="65" height="52" rx="5" fill="#222" stroke="#555"/>
+          <rect x="206" y="14" width="54" height="36" rx="3" fill="#1c2a3a" stroke="#666"/>
+          <rect x="135" y="30" width="48" height="30" rx="2" fill="#1c2a3a" stroke="#444"/>
+          <rect x="78" y="30" width="48" height="30" rx="2" fill="#1c2a3a" stroke="#444"/>
+          <circle cx="230" cy="95" r="20" fill="#1a1a1a" stroke="#555"/><circle cx="55" cy="95" r="20" fill="#1a1a1a" stroke="#555"/>
+          <text x="60" y="68" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,0.2)" letter-spacing="2">SIGMA TRAVELS</text>
+        </svg>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Force Urbania Fleet</div>
+    </div>
+    <div class="gallery-item" data-cat="destinations">
+      <div class="gallery-fake" style="height:360px;background:linear-gradient(135deg,#0d1a0d,#1a3a1a)">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.12" viewBox="0 0 300 360"><path d="M0,360 L80,200 L150,280 L220,150 L300,360" fill="rgba(255,255,255,0.05)" stroke="white" stroke-width="1"/><circle cx="80" cy="200" r="4" fill="white"/><circle cx="220" cy="150" r="4" fill="white"/></svg>
+        <div class="gfake-icon">🌿</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent)"></div>
+      </div>
+      <div class="gallery-label">Munnar Hills</div>
+    </div>
+    <div class="gallery-item" data-cat="moments">
+      <div class="gallery-fake" style="height:240px;background:linear-gradient(135deg,#1a1510,#2d2010)">
+        <div class="gfake-icon">🌅</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Sunrise at Coorg</div>
+    </div>
+    <div class="gallery-item" data-cat="moments">
+      <div class="gallery-fake" style="height:200px;background:linear-gradient(135deg,#0a0a1a,#111133)">
+        <div class="gfake-icon">🎇</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Group Celebrations</div>
+    </div>
+    <div class="gallery-item" data-cat="destinations">
+      <div class="gallery-fake" style="height:300px;background:linear-gradient(135deg,#1a1018,#2d1020)">
+        <div class="gfake-icon">🌸</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Kodaikanal Bloom</div>
+    </div>
+    <div class="gallery-item" data-cat="fleet">
+      <div class="gallery-fake" style="height:260px;background:linear-gradient(135deg,#0f0f0f,#1c1c1c)">
+        <div class="gfake-icon">🚐</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Van Interior Comfort</div>
+    </div>
+    <div class="gallery-item" data-cat="moments">
+      <div class="gallery-fake" style="height:220px;background:linear-gradient(135deg,#101a10,#152515)">
+        <div class="gfake-icon">🏕️</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Campfire Evenings</div>
+    </div>
+    <div class="gallery-item" data-cat="destinations">
+      <div class="gallery-fake" style="height:320px;background:linear-gradient(135deg,#1a1000,#2a1800)">
+        <div class="gfake-icon">🏯</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent)"></div>
+      </div>
+      <div class="gallery-label">Heritage Hampi</div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 SIGMA TRAVELS</span><span class="footer-copy">REAL TRIPS · REAL MEMORIES</span></div>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div id="contact" class="page">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div>
+        <p class="section-tag">Let's Talk</p>
+        <h1 class="section-title" style="font-size:clamp(3rem,5vw,5.5rem)">PLAN YOUR<br>JOURNEY</h1>
+        <p class="section-body" style="margin-top:20px">Ready to hit the road? Reach out and our team will craft the perfect itinerary for you.</p>
+      </div>
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <div class="contact-info-label">Phone</div>
+          <div class="contact-info-value">+91 98765 43210</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">info@sigmatravels.in</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-value">Ernakulam, Kerala, India</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Hours</div>
+          <div class="contact-info-value">Mon–Sat · 9 AM to 7 PM</div>
+        </div>
+      </div>
+      <div class="contact-social">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">Facebook</a>
+        <a href="#" class="social-link">WhatsApp</a>
+        <a href="#" class="social-link">YouTube</a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="form-title">SEND A MESSAGE</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" placeholder="+91 00000 00000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@email.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Package Interest</label>
+          <select class="form-input">
+            <option value="">Select a package</option>
+            <option>Explorer Package</option>
+            <option>Voyager Package</option>
+            <option>Sigma Elite</option>
+            <option>Private Charter</option>
+            <option>Custom Package</option>
+            <option>Corporate Tour</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Group Size</label>
+          <select class="form-input">
+            <option value="">Select size</option>
+            <option>2–4 people</option>
+            <option>5–9 people</option>
+            <option>10–17 people</option>
+            <option>18+ people</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Travel Dates (Approx.)</label>
+        <input type="text" class="form-input" placeholder="e.g. Dec 20 – Dec 25">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" rows="4" placeholder="Tell us about your dream journey..." style="resize:none"></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit()">Send Message →</button>
+      <p class="form-note">We typically respond within 2–4 hours during working hours.</p>
+    </div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 SIGMA TRAVELS · ERNAKULAM, KERALA</span></div>
+</div>
+
+<script>
+// ============================================================
+// CURSOR
+// ============================================================
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.dest-card,.service-item,.pkg-card,.gallery-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');ring.classList.add('hover')});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');ring.classList.remove('hover')});
+});
+
+// ============================================================
+// ROAD LINES
+// ============================================================
+const roadLines = document.getElementById('roadLines');
+if(roadLines){for(let i=0;i<20;i++){const l=document.createElement('div');l.className='road-line';roadLines.appendChild(l);}}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+function showPage(id, linkEl){
+  event && event.preventDefault();
+  const current = document.querySelector('.page.active');
+  if(current && current.id === id) return;
+  const pt = document.getElementById('pageTransition');
+  pt.classList.add('entering');
+  setTimeout(()=>{
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+    pt.classList.remove('entering');
+    pt.classList.add('leaving');
+    setTimeout(()=>pt.classList.remove('leaving'),500);
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    const active=document.querySelector(`.nav-links a[data-page="${id}"]`);
+    if(active)active.classList.add('active');
+    initReveal();
+  },400);
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+function initReveal(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.page.active .reveal').forEach(el=>{el.classList.remove('visible');obs.observe(el);});
+}
+initReveal();
+
+// ============================================================
+// GALLERY FILTER
+// ============================================================
+function filterGallery(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item=>{
+    if(cat==='all'||item.dataset.cat===cat){item.style.opacity='1';item.style.display=''}
+    else{item.style.opacity='0';item.style.display='none'}
+  });
+}
+
+// ============================================================
+// FORM
+// ============================================================
+function handleFormSubmit(){
+  const btn=document.querySelector('.form-submit');
+  btn.textContent='Sending...';
+  setTimeout(()=>{btn.textContent='Message Sent! ✓';btn.style.background='#1a1a1a';btn.style.color='var(--white)';},1200);
+}
+
+// ============================================================
+// MOBILE MENU
+// ============================================================
+function toggleMobileMenu(){
+  const links=document.querySelector('.nav-links');
+  const isOpen=links.style.display==='flex';
+  links.style.cssText=isOpen?'':`display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--black);justify-content:center;align-items:center;gap:40px;z-index:990;`;
+}
+
+// Parallax hero bg circles on mouse
+document.addEventListener('mousemove',e=>{
+  const circles = document.querySelectorAll('.hero-bg-circle,.hero-bg-circle2');
+  const x=(e.clientX/window.innerWidth-0.5)*20;
+  const y=(e.clientY/window.innerHeight-0.5)*20;
+  circles.forEach((c,i)=>{c.style.transform=`translateY(calc(-50% + ${y*(i?0.8:0.5)}px)) translateX(${x*(i?0.6:0.4)}px)`});
+});
+
+// Number counter animation for stats
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const target=parseInt(el.textContent);
+    if(isNaN(target))return;
+    const suffix=el.textContent.replace(/[0-9]/g,'');
+    let current=0;
+    const inc=target/60;
+    const timer=setInterval(()=>{
+      current+=inc;
+      if(current>=target){current=target;clearInterval(timer);}
+      el.textContent=Math.floor(current)+suffix;
+    },16);
+  });
+}
+setTimeout(animateCounters,2000);
+</script>
+</body>
+</html>
